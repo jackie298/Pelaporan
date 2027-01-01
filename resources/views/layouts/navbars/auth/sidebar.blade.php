@@ -35,14 +35,35 @@
             </li>
 
             {{-- EXPORT PPT --}}
-            {{-- <li class="nav-item">
-                <a class="nav-link {{ Route::is('export-ppt') ? 'active' : '' }}" href="{{ route('export-ppt') }}">
-                    <div class="icon icon-shape icon-sm shadow border-radius-md text-center me-2 d-flex align-items-center justify-content-center {{ Route::is('export-ppt') ? 'bg-gradient-primary' : 'bg-white' }}">
-                        <i class="fas fa-house text-xs {{ Route::is('export-ppt') ? 'text-white' : 'text-dark' }}"></i>
+            <li class="nav-item">
+                <a class="nav-link {{ Route::is('export-ppt*') ? 'active' : '' }}" href="{{ route('export-ppt') }}">
+                    <div class="icon icon-shape icon-sm shadow border-radius-md text-center me-2 d-flex align-items-center justify-content-center {{ Route::is('export-ppt*') ? 'bg-gradient-primary' : 'bg-white' }}">
+                        <i class="fas fa-file-powerpoint text-xs {{ Route::is('export-ppt*') ? 'text-white' : 'text-dark' }}"></i>
                     </div>
-                    <span class="nav-link-text ms-1">Export Ppt</span>
+                    <span class="nav-link-text ms-1">Export PPT</span>
                 </a>
-            </li> --}}
+            </li>
+
+            {{-- EXPORT PPT HSE COMMITTEE MEETING --}}
+            <li class="nav-item">
+                <a class="nav-link {{ Route::is('export-hse-ppt*') ? 'active' : '' }}" href="{{ route('export-hse-ppt') }}">
+                    <div class="icon icon-shape icon-sm shadow border-radius-md text-center me-2 d-flex align-items-center justify-content-center {{ Route::is('export-hse-ppt*') ? 'bg-gradient-primary' : 'bg-white' }}">
+                        <i class="fas fa-shield-alt text-xs {{ Route::is('export-hse-ppt*') ? 'text-white' : 'text-dark' }}"></i>
+                    </div>
+                    <span class="nav-link-text ms-1">Export PPT HSE</span>
+                </a>
+            </li>
+
+            {{-- DATA JADWAL KEGIATAN (MENU UTAMA) --}}
+            @php $isJadwalActive = Route::is('jadwal-kegiatan*') || Route::is('export-jadwal-ppt*'); @endphp
+            <li class="nav-item">
+                <a class="nav-link {{ $isJadwalActive ? 'active' : '' }}" href="{{ route('jadwal-kegiatan') }}">
+                    <div class="icon icon-shape icon-sm shadow border-radius-md text-center me-2 d-flex align-items-center justify-content-center {{ $isJadwalActive ? 'bg-gradient-primary' : 'bg-white' }}">
+                        <i class="fas fa-calendar-check text-xs {{ $isJadwalActive ? 'text-white' : 'text-dark' }}"></i>
+                    </div>
+                    <span class="nav-link-text ms-1">Data Jadwal Kegiatan</span>
+                </a>
+            </li>
 
             {{-- SECTION: OPERASIONAL --}}
             <li class="nav-item mt-3">
@@ -88,13 +109,38 @@
             </li>
 
             {{-- REKLAMASI --}}
-            <li class="nav-item">
+            {{-- <li class="nav-item">
                 <a class="nav-link {{ Route::is('reklamasi*') ? 'active' : '' }}" href="{{ route('reklamasi') }}">
                     <div class="icon icon-shape icon-sm shadow border-radius-md text-center me-2 d-flex align-items-center justify-content-center {{ Route::is('reklamasi*') ? 'bg-gradient-primary' : 'bg-white' }}">
                         <i class="fa-solid fa-hill-avalanche text-xs {{ Route::is('reklamasi*') ? 'text-white' : 'text-dark' }}"></i>
                     </div>
                     <span class="nav-link-text ms-1">Reklamasi</span>
                 </a>
+            </li> --}}
+            <li class="nav-item">
+                @php $isRevActive = Request::is('reklamasi*') || Request::is('rencana-reklamasi*'); @endphp
+                <a data-bs-toggle="collapse" href="#reklamasiMenu" class="nav-link {{ $isRevActive ? 'active' : '' }}" role="button">
+                    <div class="icon icon-shape icon-sm shadow border-radius-md text-center me-2 d-flex align-items-center justify-content-center {{ $isRevActive ? 'bg-gradient-primary' : 'bg-white' }}">
+                        <i class="fa-solid fa-hill-avalanche text-xs {{ $isRevActive ? 'text-white' : 'text-dark' }}"></i>
+                    </div>
+                    <span class="nav-link-text ms-1">Reklamasi</span>
+                </a>
+                <div class="collapse {{ $isRevActive ? 'show' : '' }}" id="reklamasiMenu">
+                    <ul class="nav ms-4 ps-3" style="border-left: 1px solid #f1f1f1;">
+                        <li class="nav-item">
+                            <a class="nav-link {{ Request::is('reklamasi*') ? 'active' : '' }}" href="{{ route('reklamasi') }}">
+                                <span class="dot-indicator {{ Request::is('reklamasi*') ? 'bg-primary' : 'bg-secondary' }}"></span>
+                                <span class="sidenav-normal text-xs ps-2"> Realisasi Lapangan </span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ Route::is('rencana-reklamasi') ? 'active' : '' }}" href="{{ route('rencana-reklamasi') }}">
+                                <span class="dot-indicator {{ Route::is('rencana-reklamasi') ? 'bg-primary' : 'bg-secondary' }}"></span>
+                                <span class="sidenav-normal text-xs ps-2"> Rencana Reklamasi </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </li>
 
             {{-- REVEGETASI --}}

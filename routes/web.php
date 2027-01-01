@@ -10,6 +10,7 @@ use App\Http\Controllers\RevegetasiController;
 use App\Http\Controllers\RencanaRevegetasiController;
 use App\Http\Controllers\BukaanLahanController;
 use App\Http\Controllers\ReklamasiController;
+use App\Http\Controllers\RencanaReklamasiController;
 use App\Http\Controllers\ComplianceController;
 use App\Http\Controllers\NurseryController;
 use App\Http\Controllers\TrashManagementController;
@@ -19,6 +20,8 @@ use App\Http\Controllers\WasteB3KeluarController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DokumentasiKegiatanController;
 use App\Http\Controllers\DashboardExportController;
+use App\Http\Controllers\HseCommitteeExportController;
+use App\Http\Controllers\JadwalKegiatanController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Route;
@@ -328,6 +331,32 @@ Route::group(['middleware' => 'auth', 'prevent-back-history'], function () {
         ->name('reklamasi.destroy');
     // END REKLAMASI
 
+    // ROUTING RENCANA REKLAMASI (TARGET BULANAN)
+    Route::get('rencana-reklamasi', [RencanaReklamasiController::class, 'index'])
+        ->name('rencana-reklamasi');
+
+    Route::get('rencana-reklamasi/{id}/show', [RencanaReklamasiController::class, 'show'])
+        ->name('rencana-reklamasi.show');
+
+    // TAMBAH DATA RENCANA
+    Route::get('rencana-reklamasi/create', [RencanaReklamasiController::class, 'create'])
+        ->name('rencana-reklamasi.create');
+
+    Route::post('rencana-reklamasi', [RencanaReklamasiController::class, 'store'])
+        ->name('rencana-reklamasi.store');
+
+    // EDIT DATA RENCANA
+    Route::get('rencana-reklamasi/{id}/edit', [RencanaReklamasiController::class, 'edit'])
+        ->name('rencana-reklamasi.edit');
+
+    Route::put('rencana-reklamasi/{id}', [RencanaReklamasiController::class, 'update'])
+        ->name('rencana-reklamasi.update');
+
+    // DELETE DATA RENCANA
+    Route::delete('rencana-reklamasi/{id}', [RencanaReklamasiController::class, 'destroy'])
+        ->name('rencana-reklamasi.destroy');
+    // END ROUTING RENCANA REKLAMASI
+
     // ROUTING NURSERY
     Route::get('nursery', [NurseryController::class, 'index'])
         ->name('nursery');
@@ -471,8 +500,59 @@ Route::group(['middleware' => 'auth', 'prevent-back-history'], function () {
     Route::delete('waste-b3-keluar/{id}', [WasteB3KeluarController::class, 'destroy'])
         ->name('waste-b3-keluar.destroy');
 
-    Route::get('export-ppt', [DashboardExportController::class, 'exportPpt'])
+    Route::get('export-ppt', [DashboardExportController::class, 'index'])
         ->name('export-ppt');
+
+    Route::get('export-ppt/download', [DashboardExportController::class, 'exportPpt'])
+        ->name('export-ppt.download');
+
+    Route::get('export-hse-ppt', [HseCommitteeExportController::class, 'index'])
+        ->name('export-hse-ppt');
+
+    Route::match(['get', 'post'], 'export-hse-ppt/download', [HseCommitteeExportController::class, 'exportPpt'])
+        ->name('export-hse-ppt.download');
+
+    Route::get('export-jadwal-ppt', [JadwalKegiatanController::class, 'index'])
+        ->name('export-jadwal-ppt');
+
+    Route::match(['get', 'post'], 'export-jadwal-ppt/download', [JadwalKegiatanController::class, 'exportPpt'])
+        ->name('export-jadwal-ppt.download');
+
+    Route::post('export-jadwal-ppt/save', [JadwalKegiatanController::class, 'saveBulk'])
+        ->name('export-jadwal-ppt.save');
+
+    Route::post('export-jadwal-ppt/jenis-kegiatan', [JadwalKegiatanController::class, 'storeJenisKegiatan'])
+        ->name('export-jadwal-ppt.jenis.store');
+
+    Route::put('export-jadwal-ppt/jenis-kegiatan/{id}', [JadwalKegiatanController::class, 'updateJenisKegiatan'])
+        ->name('export-jadwal-ppt.jenis.update');
+
+    Route::delete('export-jadwal-ppt/jenis-kegiatan/{id}', [JadwalKegiatanController::class, 'destroyJenisKegiatan'])
+        ->name('export-jadwal-ppt.jenis.destroy');
+
+    Route::get('jadwal-kegiatan', [JadwalKegiatanController::class, 'list'])
+        ->name('jadwal-kegiatan');
+
+    Route::post('jadwal-kegiatan', [JadwalKegiatanController::class, 'store'])
+        ->name('jadwal-kegiatan.store');
+
+    Route::get('jadwal-kegiatan/periode/{mulai}/{selesai}', [JadwalKegiatanController::class, 'showPeriode'])
+        ->name('jadwal-kegiatan.periode.show');
+
+    Route::delete('jadwal-kegiatan/periode/{mulai}/{selesai}', [JadwalKegiatanController::class, 'destroyPeriode'])
+        ->name('jadwal-kegiatan.periode.destroy');
+
+    Route::get('jadwal-kegiatan/{id}', [JadwalKegiatanController::class, 'show'])
+        ->name('jadwal-kegiatan.show');
+
+    Route::get('jadwal-kegiatan/{id}/edit', [JadwalKegiatanController::class, 'edit'])
+        ->name('jadwal-kegiatan.edit');
+
+    Route::put('jadwal-kegiatan/{id}', [JadwalKegiatanController::class, 'update'])
+        ->name('jadwal-kegiatan.update');
+
+    Route::delete('jadwal-kegiatan/{id}', [JadwalKegiatanController::class, 'destroy'])
+        ->name('jadwal-kegiatan.destroy');
 
    Route::post('/logout', [SessionsController::class, 'destroy'])->name('logout');
     Route::get('/login', function () {
